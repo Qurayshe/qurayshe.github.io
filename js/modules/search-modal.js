@@ -293,6 +293,19 @@ export class SearchModal {
     this.items.push({
       type: 'misc',
       category: 'Misc Tools',
+      icon: '🔠',
+      badge: 'Font',
+      badgeClass: 'badge-misc',
+      id: 'misc-pixelfont',
+      title: 'Pixel Font Maker',
+      desc: 'Turn any Google font or uploaded TTF/OTF into a chunky pixel font and download it as a real TTF.',
+      keywords: 'pixel font generator pixelplease ttf typeface bitmap retro 8bit misc',
+      route: '#misc/pixelfont'
+    });
+
+    this.items.push({
+      type: 'misc',
+      category: 'Misc Tools',
       icon: '💝',
       badge: 'Locket',
       badgeClass: 'badge-misc',

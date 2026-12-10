@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pixel font generator — turn any Google font or uploaded TTF/OTF into a blocky pixel font and download it as a real TTF. 100% client-side." />
+  <meta name="theme-color" content="#ffe66d" />
+  <title>pixel font maker 🔠</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link id="gfonts" rel="stylesheet" href="" />
+  <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@600;700&family=Patrick+Hand&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="top">
+    <p class="blurb">
+      turns any font into a <strong>chunky pixel font</strong>. pick a google font or upload your own TTF / OTF,
+      tweak the sliders, then download a real <code>.ttf</code>
+    </p>
+    <h1 class="logo" id="logo">pixel maker</h1>
+  </header>
+
+  <main class="layout">
+    <section class="col">
+      <div class="tabs" role="tablist">
+        <button class="tab active" id="tabSelect" role="tab">select font</button>
+        <button class="tab" id="tabUpload" role="tab">upload font</button>
+      </div>
+      <div class="row" id="selectRow">
+        <select id="family" aria-label="Font family"></select>
+        <select id="style" aria-label="Font style"></select>
+      </div>
+      <div class="row hidden" id="uploadRow">
+        <label class="file-btn">
+          <input type="file" id="fileInput" accept=".ttf,.otf,.woff,.woff2" />
+          <span id="fileLabel">choose a font file…</span>
+        </label>
+      </div>
+      <textarea id="text" class="box" spellcheck="false">behold pixellization!!!</textarea>
+      <div class="sizebar"><button id="sizeDown" aria-label="Smaller">−</button><span id="sizeVal">40 px</span><button id="sizeUp" aria-label="Larger">+</button></div>
+    </section>
+
+    <section class="col">
+      <div class="row spacer"></div>
+      <div class="box preview-wrap" id="previewWrap"><canvas id="preview"></canvas></div>
+      <div class="sizebar">
+        <label class="inline"><input type="checkbox" id="invert" /> invert</label>
+        <label class="inline"><input type="checkbox" id="grid" /> pixel grid</label>
+        <button id="randomText" class="mini">🎲 sample text</button>
+      </div>
+    </section>
+
+    <aside class="controls">
+      <label class="ctl"><span>pixels-per-em <b id="vPpem">20</b></span><input type="range" id="ppem" min="6" max="64" step="1" value="20" /></label>
+      <label class="ctl"><span>threshold <b id="vThr">42%</b></span><input type="range" id="thr" min="5" max="95" step="1" value="42" /></label>
+      <label class="ctl"><span>expand <b id="vExp">0</b></span><input type="range" id="exp" min="0" max="3" step="1" value="0" /></label>
+      <label class="ctl"><span>shift-x <b id="vSx">0.00 cell</b></span><input type="range" id="sx" min="-1" max="1" step="0.05" value="0" /></label>
+      <label class="ctl"><span>shift-y <b id="vSy">0.00 cell</b></span><input type="range" id="sy" min="-1" max="1" step="0.05" value="0" /></label>
+      <label class="ctl name"><span>font name</span><input type="text" id="fname" value="Pixel Maker" maxlength="40" /></label>
+      <div class="spacer-grow"></div>
+      <button class="btn ghost" id="reset">reset defaults</button>
+      <button class="btn" id="download">download font (.ttf)</button>
+      <p class="note" id="note">Google Fonts are mostly OFL — rename your result and keep the license in mind. Uploaded fonts are your responsibility.</p>
+    </aside>
+  </main>
+
+  <script src="./ttf.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
